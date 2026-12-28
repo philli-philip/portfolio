@@ -1,0 +1,71 @@
+/* The preview is not interactive. Scrolling and hovering an area still work. */
+.preview-stage :is(a, button, input, select, textarea) {
+  pointer-events: none;
+}
+
+/* Scrolling past the end of a preview continues on the catalog page. */
+.preview-stage * {
+  overscroll-behavior: auto !important;
+}
+
+/* Keeps the overlay of a covered area below whatever covers it. */
+.preview-stage [data-region] {
+  isolation: isolate;
+}
+
+/* Tint and outline */
+.preview-stage [data-region]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: rgb(249 115 22 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(234 88 12 / 0.7);
+}
+
+/* Name */
+.preview-stage [data-region]::after {
+  content: attr(data-region);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 11;
+  pointer-events: none;
+  padding: 0 0.375rem;
+  background: rgb(194 65 12);
+  color: white;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+}
+
+/* These can be taller than the preview, where a name at the bottom is not visible. */
+.preview-stage :is(main, aside)[data-region]::after {
+  top: 0;
+  bottom: auto;
+}
+
+/* Areas inside another one have no padding, so the name sits above them. */
+.preview-stage [data-region] [data-region]::after {
+  top: auto;
+  bottom: 100%;
+}
+
+.preview-stage [data-region]::before,
+.preview-stage [data-region]::after {
+  opacity: 0;
+  transition: opacity 100ms;
+}
+
+/* All areas when switched on, otherwise only the innermost one being hovered. */
+.preview-stage[data-areas="on"] [data-region]::before,
+.preview-stage[data-areas="on"] [data-region]::after,
+.preview-stage [data-region]:hover:not(:has([data-region]:hover))::before,
+.preview-stage [data-region]:hover:not(:has([data-region]:hover))::after {
+  opacity: 1;
+}
+
+.preview-stage[data-areas="on"]
+  [data-region]:hover:not(:has([data-region]:hover))::before {
+  background: rgb(249 115 22 / 0.25);
+}

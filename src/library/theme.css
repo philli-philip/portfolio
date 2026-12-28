@@ -1,0 +1,30 @@
+/*
+ * Colour roles for all templates, exposed in Tailwind as `tpl-*`.
+ * To move a template to another project, redefine these values there.
+ */
+:root {
+  color-scheme: light dark; /* Scrollbars and native controls */
+  --tpl-canvas: 245 245 245;
+  --tpl-surface: 255 255 255;
+  --tpl-muted: 240 240 240;
+  --tpl-border: 224 224 224;
+  --tpl-text: 23 23 23;
+  --tpl-text-muted: 99 99 99;
+  --tpl-accent: 38 38 38;
+  --tpl-on-accent: 255 255 255;
+  --tpl-scrim: 0 0 0 / 0.3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tpl-canvas: 18 18 18;
+    --tpl-surface: 30 30 30;
+    --tpl-muted: 46 46 46;
+    --tpl-border: 62 62 62;
+    --tpl-text: 240 240 240;
+    --tpl-text-muted: 168 168 168;
+    --tpl-accent: 235 235 235;
+    --tpl-on-accent: 23 23 23;
+    --tpl-scrim: 0 0 0 / 0.55;
+  }
+}

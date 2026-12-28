@@ -3,6 +3,20 @@ module.exports = {
   content: ["./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      // Colour roles for the page templates, defined in src/library/theme.css
+      colors: {
+        tpl: {
+          canvas: 'rgb(var(--tpl-canvas) / <alpha-value>)',
+          surface: 'rgb(var(--tpl-surface) / <alpha-value>)',
+          muted: 'rgb(var(--tpl-muted) / <alpha-value>)',
+          border: 'rgb(var(--tpl-border) / <alpha-value>)',
+          text: 'rgb(var(--tpl-text) / <alpha-value>)',
+          'text-muted': 'rgb(var(--tpl-text-muted) / <alpha-value>)',
+          accent: 'rgb(var(--tpl-accent) / <alpha-value>)',
+          'on-accent': 'rgb(var(--tpl-on-accent) / <alpha-value>)',
+          scrim: 'rgb(var(--tpl-scrim))',
+        },
+      },
       screens: {
         'print': { 'raw': 'print' },
       },
