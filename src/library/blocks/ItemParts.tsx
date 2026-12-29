@@ -1,6 +1,7 @@
 import { MoreVertical } from "lucide-react";
 import type { Field, OverviewExample } from "../data/defineDataSet";
 import FieldValue from "./FieldValue";
+import StatusLabel from "./StatusLabel";
 
 /** What the table and the stacked rows need. Both show the same parts of an item. */
 export type ItemsProps = Pick<
@@ -14,12 +15,7 @@ export type ItemsProps = Pick<
 };
 
 export function ItemStatus({ status }: { status?: string }) {
-  if (!status) return <Missing />;
-  return (
-    <span className="inline-block rounded-md bg-tpl-muted px-2 py-0.5 text-sm">
-      {status}
-    </span>
-  );
+  return status ? <StatusLabel status={status} /> : <Missing />;
 }
 
 export function ItemValue({ field }: { field?: Field }) {

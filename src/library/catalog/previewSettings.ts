@@ -6,11 +6,6 @@ export type PreviewSettings = {
   areas: boolean;
 };
 
-/** Messages between the catalog page and the preview in its iframe. */
-export type PreviewMessage =
-  | { type: "preview-ready" }
-  | ({ type: "preview-settings" } & PreviewSettings);
-
 export function parseSettings(params: URLSearchParams): PreviewSettings {
   const content = contentVersions.find((v) => v === params.get("content"));
   return {

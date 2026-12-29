@@ -1,6 +1,4 @@
 import ActionBar from "../blocks/ActionBar";
-import AppHeader from "../blocks/AppHeader";
-import AppNavigation from "../blocks/AppNavigation";
 import AreaNavigation from "../blocks/AreaNavigation";
 import FilterBar from "../blocks/FilterBar";
 import PageHeader from "../blocks/PageHeader";
@@ -11,6 +9,7 @@ import type { App } from "../data/app";
 import type { OverviewExample } from "../data/defineDataSet";
 import AppLayout from "../layouts/AppLayout";
 import OverviewLayout from "../layouts/OverviewLayout";
+import AppPage from "./AppPage";
 
 type Props = { app: App; example: OverviewExample };
 
@@ -58,13 +57,8 @@ export default function Overview({ app, example }: Props) {
   }
 
   return (
-    <AppLayout
-      region="App navigation"
-      top={<AppHeader name={app.name} />}
-      navigation={<AppNavigation app={app} current={header.heading} />}
-      mobileTitle={app.name}
-    >
+    <AppPage app={app} current={header.heading}>
       {page}
-    </AppLayout>
+    </AppPage>
   );
 }

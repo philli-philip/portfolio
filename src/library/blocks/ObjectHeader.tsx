@@ -1,3 +1,5 @@
+import StatusLabel from "./StatusLabel";
+
 type Props = {
   title: string;
   status?: string;
@@ -17,11 +19,7 @@ export default function ObjectHeader({ title, status, isPage }: Props) {
       >
         {title}
       </Heading>
-      {status && (
-        <span className="rounded-md bg-tpl-muted px-2 py-0.5 text-sm">
-          {status}
-        </span>
-      )}
+      {status && <StatusLabel status={status} />}
     </div>
   );
 }

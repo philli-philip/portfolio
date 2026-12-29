@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
-import AppHeader from "../blocks/AppHeader";
-import AppNavigation from "../blocks/AppNavigation";
 import ObjectList from "../blocks/ObjectList";
 import type { App } from "../data/app";
-import AppLayout from "../layouts/AppLayout";
+import AppPage from "./AppPage";
 
 type Props = {
   app: App;
@@ -21,15 +19,11 @@ export default function ListBehind({
   title,
   selected,
   siblings,
-  header = <AppHeader name={app.name} />,
+  header,
 }: Props) {
   return (
-    <AppLayout
-      top={header}
-      navigation={<AppNavigation app={app} current={title} />}
-      mobileTitle={app.name}
-    >
+    <AppPage app={app} current={title} header={header} isBehind>
       <ObjectList title={title} items={siblings} selected={selected} />
-    </AppLayout>
+    </AppPage>
   );
 }

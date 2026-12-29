@@ -1,13 +1,11 @@
 import { Bookmark } from "lucide-react";
 import ActionBar from "../blocks/ActionBar";
-import AppHeader from "../blocks/AppHeader";
-import AppNavigation from "../blocks/AppNavigation";
 import ConditionForm from "../blocks/ConditionForm";
 import PageHeader from "../blocks/PageHeader";
 import type { App } from "../data/app";
 import type { RecordSearchExample } from "../data/transactions";
-import AppLayout from "../layouts/AppLayout";
 import OverviewLayout from "../layouts/OverviewLayout";
+import AppPage from "./AppPage";
 
 type Props = { app: App; example: RecordSearchExample };
 
@@ -16,12 +14,7 @@ export default function SearchRecords({ app, example }: Props) {
   const { form, savedSearches } = example;
 
   return (
-    <AppLayout
-      region="App navigation"
-      top={<AppHeader name={app.name} />}
-      navigation={<AppNavigation app={app} current="Transaction search" />}
-      mobileTitle={app.name}
-    >
+    <AppPage app={app} current="Transaction search">
       <OverviewLayout
         header={
           <PageHeader
@@ -51,6 +44,6 @@ export default function SearchRecords({ app, example }: Props) {
         }
         regions={{ filters: "Saved searches", pagination: "Actions" }}
       />
-    </AppLayout>
+    </AppPage>
   );
 }

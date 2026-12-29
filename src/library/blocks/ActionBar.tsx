@@ -1,4 +1,5 @@
 import { MoreVertical } from "lucide-react";
+import { button } from "./button";
 
 type Props = {
   /** The first action is the primary one. */
@@ -6,9 +7,6 @@ type Props = {
   /** If none of the actions is what people come for. */
   hasNoPrimary?: boolean;
 };
-
-const button =
-  "min-h-[2.5rem] rounded-md px-4 py-2 text-sm font-medium leading-tight";
 
 /** Two actions stay visible, all others move into a menu. */
 export default function ActionBar({ actions, hasNoPrimary }: Props) {

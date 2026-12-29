@@ -1,13 +1,11 @@
-import AppHeader from "../blocks/AppHeader";
-import AppNavigation from "../blocks/AppNavigation";
 import { approximateCount } from "../blocks/format";
 import Highlight from "../blocks/Highlight";
 import PageHeader from "../blocks/PageHeader";
 import Tabs from "../blocks/Tabs";
 import type { App } from "../data/app";
 import type { SearchExample } from "../data/search";
-import AppLayout from "../layouts/AppLayout";
 import OverviewLayout from "../layouts/OverviewLayout";
+import AppPage from "./AppPage";
 
 type Props = { app: App; example: SearchExample };
 
@@ -16,12 +14,7 @@ export default function SearchResults({ app, example }: Props) {
   const { query, groups, total } = example;
 
   return (
-    <AppLayout
-      region="App navigation"
-      top={<AppHeader name={app.name} />}
-      navigation={<AppNavigation app={app} />}
-      mobileTitle={app.name}
-    >
+    <AppPage app={app}>
       <OverviewLayout
         header={<PageHeader heading={`Search results for ‘${query}’`} isPage />}
         tabs={
@@ -43,7 +36,7 @@ export default function SearchResults({ app, example }: Props) {
           </div>
         }
       />
-    </AppLayout>
+    </AppPage>
   );
 }
 

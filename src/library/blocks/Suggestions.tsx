@@ -1,7 +1,5 @@
 import type { Suggestion } from "../data/start";
-
-const button =
-  "min-h-[2.5rem] rounded-md px-4 py-2 text-sm font-medium leading-tight";
+import { button } from "./button";
 
 /** Habits the app could take over. Each one says why it is shown, and can be declined. */
 export default function Suggestions({

@@ -1,6 +1,4 @@
 import ActionBar from "../blocks/ActionBar";
-import AppHeader from "../blocks/AppHeader";
-import AppNavigation from "../blocks/AppNavigation";
 import BackLink from "../blocks/BackLink";
 import ConditionChips from "../blocks/ConditionChips";
 import { approximateCount } from "../blocks/format";
@@ -9,8 +7,8 @@ import LoadMore from "../blocks/LoadMore";
 import PageHeader from "../blocks/PageHeader";
 import type { App } from "../data/app";
 import type { RecordSearchExample } from "../data/transactions";
-import AppLayout from "../layouts/AppLayout";
 import OverviewLayout from "../layouts/OverviewLayout";
+import AppPage from "./AppPage";
 
 type Props = { app: App; example: RecordSearchExample };
 
@@ -19,12 +17,7 @@ export default function SearchRecordResults({ app, example }: Props) {
   const { active, columns, items, total } = example;
 
   return (
-    <AppLayout
-      region="App navigation"
-      top={<AppHeader name={app.name} />}
-      navigation={<AppNavigation app={app} current="Transaction search" />}
-      mobileTitle={app.name}
-    >
+    <AppPage app={app} current="Transaction search">
       <OverviewLayout
         navigation={<BackLink label="Transaction search" />}
         header={
@@ -47,6 +40,6 @@ export default function SearchRecordResults({ app, example }: Props) {
         }
         pagination={<LoadMore shown={items.length} total={total} />}
       />
-    </AppLayout>
+    </AppPage>
   );
 }

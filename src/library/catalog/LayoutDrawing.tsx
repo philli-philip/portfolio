@@ -19,7 +19,8 @@ export type LayoutName =
   | "startChoice"
   | "startShortcuts"
   | "startOperations"
-  | "startPersonal";
+  | "startPersonal"
+  | "approval";
 
 const muted = "fill-gray-200 dark:fill-gray-700";
 const surface = "fill-white dark:fill-gray-500";
@@ -362,6 +363,29 @@ const drawings: Record<LayoutName, JSX.Element> = {
       <rect x="53" y="58" width="18" height="6" rx="2" className={accent} />
       <Box y={75} width={68} lines={2} />
       <Box x={120} y={9} width={30} height={37} lines={3} />
+    </App>
+  ),
+  approval: (
+    <App hasBackArrow>
+      {appHeader}
+      <Box y={25} height={34} lines={2} />
+      <rect x="46" y="65" width="104" height="35" rx="3" className={surface} />
+      {[53, 71].map((x, index) => (
+        <circle
+          key={x}
+          cx={x + 6}
+          cy="79"
+          r="6"
+          className={index === 0 ? accent : text}
+        />
+      ))}
+      <path
+        d="m56.5 79 2 2 3.5-4"
+        className="fill-none stroke-white dark:stroke-neutral-800"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </App>
   ),
 };

@@ -9,7 +9,7 @@ import {
 } from "react";
 import { useSearchParams } from "next/navigation";
 import { cn } from "../../utils/cn";
-import { parseSettings, type PreviewMessage, toQuery } from "./previewSettings";
+import { parseSettings, toQuery } from "./previewSettings";
 import { usePreviewWidth } from "./PreviewWidth";
 
 const HEIGHT = 720;
@@ -26,17 +26,12 @@ export default function Preview({
 }) {
   const params = useSearchParams();
   const settings = parseSettings(new URLSearchParams(params?.toString()));
-  const { content, areas } = settings;
-
-  // Later changes are sent as messages, so the iframe never has to reload.
-  const [initialSrc] = useState(() => src + toQuery(settings));
   const { width, setWidth } = usePreviewWidth();
   const [available, setAvailable] = useState<number>();
   const [dragging, setDragging] = useState(false);
   /** Distance from the edge of the preview to where the handle was grabbed. */
   const grabOffset = useRef(0);
   const container = useRef<HTMLDivElement>(null);
-  const iframe = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     if (!container.current) return;
@@ -46,28 +41,6 @@ export default function Preview({
     observer.observe(container.current);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    function send() {
-      const message: PreviewMessage = {
-        type: "preview-settings",
-        content,
-        areas,
-      };
-      iframe.current?.contentWindow?.postMessage(
-        message,
-        window.location.origin
-      );
-    }
-    function onMessage(event: MessageEvent<PreviewMessage>) {
-      if (event.source !== iframe.current?.contentWindow) return;
-      if (event.data.type === "preview-ready") send();
-    }
-
-    send();
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, [content, areas]);
 
   // Widths that do not fit are scaled down instead of cut off.
   const scale = available ? Math.min(1, available / width) : 1;
@@ -109,8 +82,7 @@ export default function Preview({
               style={{ width: width * scale }}
             >
               <iframe
-                ref={iframe}
-                src={initialSrc}
+                src={src + toQuery(settings)}
                 title={`Preview: ${title}`}
                 loading="lazy"
                 className={cn(
