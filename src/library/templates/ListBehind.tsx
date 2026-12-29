@@ -7,6 +7,8 @@ import AppLayout from "../layouts/AppLayout";
 
 type Props = {
   app: App;
+  /** Also the entry in the navigation. */
+  title: string;
   selected?: string;
   siblings: string[];
   /** Replaces the top of the sidebar, such as with an open search. */
@@ -16,6 +18,7 @@ type Props = {
 /** The page a dialog, drawer or search was opened from. */
 export default function ListBehind({
   app,
+  title,
   selected,
   siblings,
   header = <AppHeader name={app.name} />,
@@ -23,10 +26,10 @@ export default function ListBehind({
   return (
     <AppLayout
       top={header}
-      navigation={<AppNavigation app={app} current="Customers" />}
+      navigation={<AppNavigation app={app} current={title} />}
       mobileTitle={app.name}
     >
-      <ObjectList title="Customers" items={siblings} selected={selected} />
+      <ObjectList title={title} items={siblings} selected={selected} />
     </AppLayout>
   );
 }

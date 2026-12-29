@@ -14,10 +14,12 @@ export default function ProcessDrawer({ app, example }: Props) {
       behind={
         <ListBehind
           app={app}
+          title={example.listTitle}
           selected={example.selected}
           siblings={example.siblings}
         />
       }
+      label={example.header.heading}
       header={<PageHeader {...example.header} />}
       contentLabel="Form"
       content={

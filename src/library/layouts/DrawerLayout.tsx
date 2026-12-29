@@ -4,6 +4,8 @@ import { X } from "lucide-react";
 type Props = {
   /** The page the drawer was opened from. It stays visible from `sm` upwards. */
   behind: ReactNode;
+  /** Names the drawer for screen readers, usually with the title in the header. */
+  label: string;
   header: ReactNode;
   content: ReactNode;
   /** Names the scrollable content for screen readers. */
@@ -21,6 +23,7 @@ type Props = {
  */
 export default function DrawerLayout({
   behind,
+  label,
   header,
   content,
   contentLabel = "Details",
@@ -33,7 +36,11 @@ export default function DrawerLayout({
         <div className="absolute inset-0 bg-tpl-scrim" />
       </div>
 
-      <aside className="absolute inset-y-0 right-0 flex w-full flex-col bg-tpl-surface shadow-2xl sm:w-[28rem]">
+      <section
+        role="dialog"
+        aria-label={label}
+        className="absolute inset-y-0 right-0 flex w-full flex-col bg-tpl-surface shadow-2xl sm:w-[28rem]"
+      >
         <header
           data-region="Header"
           className="relative flex shrink-0 items-start gap-4 border-b border-tpl-border p-4 sm:px-6 sm:py-5"
@@ -65,7 +72,7 @@ export default function DrawerLayout({
         >
           {actions}
         </footer>
-      </aside>
+      </section>
     </div>
   );
 }

@@ -184,6 +184,8 @@ type DataSetDefinition<
   R extends string,
   Action extends string
 > = {
+  /** Name of all objects of this kind, as in the navigation of the app. */
+  title: string;
   /** What exists: every attribute, defined once. */
   attributes: A;
   /** Names of the linked objects. */
@@ -219,6 +221,8 @@ export type ListSection = Pick<
 export type RelatedGroup = Related & { key: string; title: string };
 
 type Base = {
+  /** Name of the list the object belongs to. */
+  listTitle: string;
   header: { title: string; status?: string };
   actions: [string, ...string[]];
 };
@@ -238,6 +242,8 @@ export type FormField = Field & { error?: string };
 export type FormSection = { title: string; fields: FormField[] };
 
 type FormBase = {
+  /** Name of the list the object belongs to. */
+  listTitle: string;
   header: { heading: string; description?: string; object?: string };
   actions: [string, ...string[]];
 };
@@ -391,6 +397,7 @@ export function defineDataSet<
         header: Header<keyof A>;
         actions: Actions<Action>;
       }): Base => ({
+        listTitle: definition.title,
         header: {
           title: text(example.header.title),
           status:
@@ -429,6 +436,7 @@ export function defineDataSet<
         header: FormHeader<keyof A>;
         actions: Actions<Action>;
       }): FormBase => ({
+        listTitle: definition.title,
         header: {
           ...example.header,
           object:

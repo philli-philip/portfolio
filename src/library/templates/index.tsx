@@ -101,7 +101,7 @@ export const templates: Template[] = [
         "The content regularly needs scrolling.",
       ],
       larger:
-        "Use a drawer once there are more than about four attributes, or people move from one object to the next.",
+        "Use a drawer once there are more than about seven attributes, or people move from one object to the next.",
     },
     render: (version) => (
       <DetailDialog
@@ -129,7 +129,7 @@ export const templates: Template[] = [
         "The drawer would have to open another drawer.",
       ],
       smaller:
-        "Use a dialog if about four attributes answer the question and the list is not needed for comparison.",
+        "Use a dialog if up to about seven attributes answer the question and the list is not needed for comparison.",
       larger:
         "Use a page once the attributes need sections, or the object has links to other objects.",
     },

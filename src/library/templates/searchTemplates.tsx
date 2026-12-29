@@ -34,6 +34,7 @@ export const searchTemplates: Template[] = [
       <SearchSuggestions
         app={app[version]}
         example={search("suggestions", version)}
+        listTitle={customer.details(version).dialog.listTitle}
         siblings={customer.details(version).dialog.siblings}
       />
     ),
@@ -63,6 +64,7 @@ export const searchTemplates: Template[] = [
       <SearchCommand
         app={app[version]}
         example={search("command", version)}
+        listTitle={customer.details(version).dialog.listTitle}
         siblings={customer.details(version).dialog.siblings}
       />
     ),

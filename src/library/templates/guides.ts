@@ -36,7 +36,7 @@ export const guides: Record<string, GuideSection[]> = {
     {
       title: "How much fits into each one?",
       blocks: [
-        "As a rough guide, a dialog holds up to about four attributes and a drawer about 5–12, both without sections. A page works well with about 12–30 attributes in two to five sections, plus one or two short lists with the latest five items and a link to all of them. With 30 or more, or with several linked lists, it is time for tabs. About three to seven of them, with one full list each, and the latest items of each list in the overview.",
+        "As a rough guide, a dialog holds up to about seven attributes and a drawer up to about 12, both without sections. A page works well with about 12–30 attributes in two to five sections, plus one or two short lists with the latest five items and a link to all of them. With 30 or more, or with several linked lists, it is time for tabs. About three to seven of them, with one full list each, and the latest items of each list in the overview.",
         "The number of actions grows much more slowly. A dialog has room for one or two. Everywhere else, two stay visible and all others move into a menu.",
       ],
     },

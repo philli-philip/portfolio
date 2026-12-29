@@ -4,6 +4,8 @@ import { X } from "lucide-react";
 type Props = {
   /** The page the dialog was opened from. */
   behind: ReactNode;
+  /** Names the dialog for screen readers, usually with the title in the header. */
+  label: string;
   header: ReactNode;
   content: ReactNode;
   /** Names the scrollable content for screen readers. */
@@ -17,6 +19,7 @@ type Props = {
  */
 export default function DialogLayout({
   behind,
+  label,
   header,
   content,
   contentLabel = "Details",
@@ -29,7 +32,12 @@ export default function DialogLayout({
         <div className="absolute inset-0 bg-tpl-scrim" />
       </div>
 
-      <section className="absolute inset-x-4 top-1/2 mx-auto flex max-h-[calc(100%-2rem)] max-w-md -translate-y-1/2 flex-col overflow-hidden rounded-xl bg-tpl-surface shadow-2xl">
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+        className="absolute inset-x-4 top-1/2 mx-auto flex max-h-[calc(100%-2rem)] max-w-md -translate-y-1/2 flex-col overflow-hidden rounded-xl bg-tpl-surface shadow-2xl"
+      >
         <header
           data-region="Header"
           className="relative flex shrink-0 items-start gap-4 p-4 sm:px-6 sm:pt-5"

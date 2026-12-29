@@ -14,10 +14,12 @@ export default function DetailDrawer({ app, example }: Props) {
       behind={
         <ListBehind
           app={app}
+          title={example.listTitle}
           selected={example.header.title}
           siblings={example.siblings}
         />
       }
+      label={example.header.title}
       header={<ObjectHeader {...example.header} />}
       content={<FieldList fields={example.content} />}
       actions={<ActionBar actions={example.actions} />}

@@ -1,6 +1,8 @@
 import { defineDataSet } from "./defineDataSet";
 
 export const customer = defineDataSet({
+  title: "Customers",
+
   attributes: {
     name: { label: "Name", type: "text" },
     status: { label: "Status", type: "status" },

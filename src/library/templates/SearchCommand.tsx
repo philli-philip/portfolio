@@ -7,9 +7,19 @@ import type { SearchExample } from "../data/search";
 import CommandLayout from "../layouts/CommandLayout";
 import ListBehind from "./ListBehind";
 
-type Props = { app: App; example: SearchExample; siblings: string[] };
+type Props = {
+  app: App;
+  example: SearchExample;
+  listTitle: string;
+  siblings: string[];
+};
 
-export default function SearchCommand({ app, example, siblings }: Props) {
+export default function SearchCommand({
+  app,
+  example,
+  listTitle,
+  siblings,
+}: Props) {
   const { query, groups, total } = example;
 
   const actions: MatchGroup = {
@@ -32,7 +42,7 @@ export default function SearchCommand({ app, example, siblings }: Props) {
 
   return (
     <CommandLayout
-      behind={<ListBehind app={app} siblings={siblings} />}
+      behind={<ListBehind app={app} title={listTitle} siblings={siblings} />}
       field={
         <SearchField
           query={query}

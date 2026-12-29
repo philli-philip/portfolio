@@ -17,7 +17,7 @@ export const processTemplates: Template[] = [
       useWhen: [
         "The action needs one or two inputs, or only a confirmation.",
         "People know the answer already and do not have to look anything up.",
-        "The action should be confirmed before it happens, such as deleting.",
+        "The action cannot be undone, so people confirm it first, such as deleting for good.",
       ],
       avoidWhen: [
         "People need information from the page behind it to decide.",

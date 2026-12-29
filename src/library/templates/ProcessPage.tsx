@@ -8,7 +8,7 @@ import FormLayout from "../layouts/FormLayout";
 export default function ProcessPage({ example }: { example: FormPageExample }) {
   return (
     <FormLayout
-      navigation={<BackLink label="Customers" />}
+      navigation={<BackLink label={example.listTitle} />}
       header={<PageHeader {...example.header} isPage />}
       content={<FormSections sections={example.sections} />}
       actions={<ActionBar actions={example.actions} />}

@@ -6,16 +6,27 @@ import type { App } from "../data/app";
 import type { SearchExample } from "../data/search";
 import ListBehind from "./ListBehind";
 
-type Props = { app: App; example: SearchExample; siblings: string[] };
+type Props = {
+  app: App;
+  example: SearchExample;
+  listTitle: string;
+  siblings: string[];
+};
 
 /** From `lg` upwards the matches open below the field, otherwise both fill the screen. */
-export default function SearchSuggestions({ app, example, siblings }: Props) {
+export default function SearchSuggestions({
+  app,
+  example,
+  listTitle,
+  siblings,
+}: Props) {
   const { query } = example;
 
   return (
     <div className="relative h-screen overflow-hidden bg-tpl-canvas text-tpl-text">
       <ListBehind
         app={app}
+        title={listTitle}
         siblings={siblings}
         header={
           <AppHeader

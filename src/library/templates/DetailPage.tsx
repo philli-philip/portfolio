@@ -16,11 +16,11 @@ export default function DetailPage({ app, example }: Props) {
     <AppLayout
       region="App navigation"
       top={<AppHeader name={app.name} />}
-      navigation={<AppNavigation app={app} current="Customers" />}
+      navigation={<AppNavigation app={app} current={example.listTitle} />}
       mobileTitle={app.name}
     >
       <PageLayout
-        navigation={<BackLink label="Customers" />}
+        navigation={<BackLink label={example.listTitle} />}
         header={<ObjectHeader {...example.header} isPage />}
         actions={<ActionBar actions={example.actions} />}
         content={<FieldSections sections={example.sections} />}
