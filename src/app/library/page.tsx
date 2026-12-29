@@ -33,13 +33,10 @@ const questions = [
     answer: "Page with tabs",
     reason: "Each linked list gets its own view, filters and URL.",
   },
-];
-
-const planned = [
   {
-    title: "Process",
-    summary:
-      "Creating or changing something, from a quick action to a multi-step form.",
+    question: "Do later inputs depend on earlier ones?",
+    answer: "Multi-step process",
+    reason: "People only see what applies to them, and can continue later.",
   },
 ];
 
@@ -72,13 +69,13 @@ export default function LibraryPage() {
                 href={`/library/${type}`}
                 className="font-medium text-orange-700 underline-offset-4 hover:underline dark:text-orange-400"
               >
-                Compare all {title.toLowerCase()}
+                Compare all sizes<span className="sr-only"> of {title}</span>
               </Link>
             </div>
             <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
               {templates
                 .filter((template) => template.type === type)
-                .map(({ variant, layout, title, summary, facts }) => (
+                .map(({ variant, layout, title, summary }) => (
                   <li key={variant}>
                     <Link
                       href={`/library/${type}#${variant}`}
@@ -90,9 +87,6 @@ export default function LibraryPage() {
                       <h3 className="pt-3 font-semibold text-gray-800 group-hover:text-orange-700 dark:text-gray-200 dark:group-hover:text-orange-400">
                         {title}
                       </h3>
-                      <p className="pt-0.5 text-sm text-gray-600 dark:text-gray-400">
-                        {facts.find(({ label }) => label === "Size")?.value}
-                      </p>
                       <p className="pt-2 text-sm">{summary}</p>
                     </Link>
                   </li>
@@ -100,22 +94,6 @@ export default function LibraryPage() {
             </ul>
           </section>
         ))}
-
-        <section aria-labelledby="planned" className="pt-14">
-          <h2
-            id="planned"
-            className="text-xl font-semibold text-gray-800 dark:text-gray-200"
-          >
-            Planned
-          </h2>
-          <ul className="pt-1">
-            {planned.map(({ title, summary }) => (
-              <li key={title}>
-                <span className="font-medium">{title}:</span> {summary}
-              </li>
-            ))}
-          </ul>
-        </section>
 
         <section aria-labelledby="which-size" className="py-14">
           <h2

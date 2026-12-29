@@ -14,6 +14,7 @@ module.exports = {
           'text-muted': 'rgb(var(--tpl-text-muted) / <alpha-value>)',
           accent: 'rgb(var(--tpl-accent) / <alpha-value>)',
           'on-accent': 'rgb(var(--tpl-on-accent) / <alpha-value>)',
+          danger: 'rgb(var(--tpl-danger) / <alpha-value>)',
           scrim: 'rgb(var(--tpl-scrim))',
         },
       },

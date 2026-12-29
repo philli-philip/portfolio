@@ -6,6 +6,7 @@ import DetailDialog from "./DetailDialog";
 import DetailDrawer from "./DetailDrawer";
 import DetailPage from "./DetailPage";
 import DetailTabs from "./DetailTabs";
+import { processTemplates } from "./process";
 
 export type Template = {
   /** A key of `templateTypes`. */
@@ -36,6 +37,11 @@ export const templateTypes: Record<string, { title: string; summary: string }> =
       summary:
         "Four ways to show a single object, from a quick look to a complex page. The same customer is used in all of them.",
     },
+    process: {
+      title: "Process",
+      summary:
+        "Four ways to create or change something, from a quick action to a multi-step form. Page and steps ask for the same information.",
+    },
   };
 
 export const templates: Template[] = [
@@ -62,7 +68,6 @@ export const templates: Template[] = [
         "Use a drawer once there are more than about four attributes, or people move from one object to the next.",
     },
     facts: [
-      { label: "Size", value: "Tiny (S)" },
       { label: "Attributes", value: "Up to about 4, no sections" },
       { label: "Visible actions", value: "One or two, without a menu" },
       {
@@ -115,7 +120,6 @@ export const templates: Template[] = [
         "Use a page once the attributes need sections, or the object has links to other objects.",
     },
     facts: [
-      { label: "Size", value: "Small (M)" },
       { label: "Attributes", value: "About 5–12, no sections" },
       { label: "Visible actions", value: "Two, all others in a menu" },
       {
@@ -168,7 +172,6 @@ export const templates: Template[] = [
         "Use tabs once linked objects, such as orders or invoices, need their own lists.",
     },
     facts: [
-      { label: "Size", value: "Medium to large (L)" },
       { label: "Attributes", value: "About 12–30, in 2–5 sections" },
       { label: "Visible actions", value: "Two, all others in a menu" },
       {
@@ -216,7 +219,6 @@ export const templates: Template[] = [
         "Use a page without tabs if the object has few linked objects and its sections fit on one page.",
     },
     facts: [
-      { label: "Size", value: "Large and complex (XL)" },
       { label: "Attributes", value: "30 or more, or several linked lists" },
       { label: "Visible actions", value: "Two, all others in a menu" },
       { label: "Tabs", value: "About 3–7, with the overview first" },
@@ -242,6 +244,7 @@ export const templates: Template[] = [
       <DetailTabs example={customer.details(version).complexPage} />
     ),
   },
+  ...processTemplates,
 ];
 
 export function findTemplate(type: string, variant: string) {

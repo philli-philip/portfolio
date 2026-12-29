@@ -1,4 +1,10 @@
-export type LayoutName = "dialog" | "drawer" | "page" | "tabs";
+export type LayoutName =
+  | "dialog"
+  | "drawer"
+  | "page"
+  | "tabs"
+  | "form"
+  | "steps";
 
 const muted = "fill-gray-200 dark:fill-gray-700";
 const surface = "fill-white dark:fill-gray-500";
@@ -73,6 +79,37 @@ const drawings: Record<LayoutName, JSX.Element> = {
       <Lines x={114} y={46} width={30} count={2} />
       <rect x="108" y="73" width="42" height="27" rx="3" className={surface} />
       <Lines x={114} y={79} width={30} count={2} />
+    </>
+  ),
+  form: (
+    <>
+      <rect width="160" height="22" className={surface} />
+      <rect x="40" y="8" width="40" height="6" rx="2" className={text} />
+      <rect x="40" y="30" width="80" height="54" rx="3" className={surface} />
+      <Lines x={47} y={37} width={66} count={4} />
+      <rect y="84" width="160" height="16" className={surface} />
+      <rect x="40" y="88" width="18" height="7" rx="2" className={accent} />
+    </>
+  ),
+  steps: (
+    <>
+      <rect width="160" height="22" className={surface} />
+      <rect x="18" y="8" width="40" height="6" rx="2" className={text} />
+      {[34, 46, 58, 70].map((y, index) => (
+        <g key={y}>
+          <circle
+            cx="117"
+            cy={y + 2}
+            r="3"
+            className={index === 1 ? accent : text}
+          />
+          <rect x="124" y={y} width="18" height="4" rx="2" className={text} />
+        </g>
+      ))}
+      <rect x="18" y="30" width="84" height="46" rx="3" className={surface} />
+      <Lines x={25} y={37} width={70} count={3} />
+      <rect y="84" width="160" height="16" className={surface} />
+      <rect x="18" y="88" width="18" height="7" rx="2" className={accent} />
     </>
   ),
 };

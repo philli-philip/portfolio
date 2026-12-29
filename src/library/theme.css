@@ -12,6 +12,7 @@
   --tpl-text-muted: 99 99 99;
   --tpl-accent: 38 38 38;
   --tpl-on-accent: 255 255 255;
+  --tpl-danger: 185 28 28;
   --tpl-scrim: 0 0 0 / 0.3;
 }
 
@@ -25,6 +26,7 @@
     --tpl-text-muted: 168 168 168;
     --tpl-accent: 235 235 235;
     --tpl-on-accent: 23 23 23;
+    --tpl-danger: 252 129 129;
     --tpl-scrim: 0 0 0 / 0.55;
   }
 }

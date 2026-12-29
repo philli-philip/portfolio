@@ -10,7 +10,7 @@ export const customer = defineDataSet({
     revenue: { label: "Annual revenue", type: "money" },
     plan: { label: "Plan", type: "text" },
     renewal: { label: "Renewal date", type: "date" },
-    website: { label: "Website", type: "url" },
+    website: { label: "Website", type: "url", optional: true },
     address: { label: "Address", type: "text" },
     customerSince: { label: "Customer since", type: "date" },
     lastContact: { label: "Last contact", type: "date" },
@@ -19,7 +19,7 @@ export const customer = defineDataSet({
     industry: { label: "Industry", type: "text" },
     companySize: { label: "Company size", type: "text" },
     language: { label: "Language", type: "text" },
-    notes: { label: "Notes", type: "text" },
+    notes: { label: "Notes", type: "longText", optional: true },
   },
 
   related: {
@@ -38,6 +38,11 @@ export const customer = defineDataSet({
     "merge",
     "archive",
     "delete",
+    "save",
+    "create",
+    "continue",
+    "back",
+    "cancel",
   ],
 
   details: {
@@ -121,6 +126,47 @@ export const customer = defineDataSet({
     },
   },
 
+  process: {
+    dialog: {
+      header: { heading: "Change account owner", object: "name" },
+      content: ["owner", "email"],
+      actions: ["changeOwner", "cancel"],
+    },
+    drawer: {
+      header: { heading: "Edit contact details", object: "name" },
+      content: ["owner", "email", "phone", "website", "address"],
+      actions: ["save", "cancel"],
+    },
+    page: {
+      header: {
+        heading: "New customer",
+        description:
+          "The account owner is notified once the customer is created.",
+      },
+      sections: {
+        Company: ["name", "industry", "companySize", "vat"],
+        Contact: ["email", "phone", "website", "address", "language"],
+        Contract: ["owner", "plan", "paymentTerms", "renewal", "notes"],
+      },
+      errors: { vat: "Enter the VAT number" },
+      actions: ["create", "cancel"],
+    },
+    multiStep: {
+      header: {
+        heading: "New customer",
+        description: "Your answers are saved after each step.",
+      },
+      steps: {
+        Company: ["name", "industry", "companySize", "vat"],
+        Contact: ["email", "phone", "website", "address", "language"],
+        Contract: ["owner", "plan", "paymentTerms", "renewal", "notes"],
+      },
+      currentStep: 2,
+      errors: { phone: "Enter a phone number" },
+      actions: ["continue", "back"],
+    },
+  },
+
   versions: {
     normal: {
       values: {
@@ -181,6 +227,11 @@ export const customer = defineDataSet({
         merge: "Merge",
         archive: "Archive",
         delete: "Delete",
+        save: "Save",
+        create: "Create customer",
+        continue: "Continue",
+        back: "Back",
+        cancel: "Cancel",
       },
       siblings: [
         "Brightside Dental",
@@ -286,6 +337,11 @@ export const customer = defineDataSet({
         merge: "Merge with another customer",
         archive: "Archive customer",
         delete: "Delete customer permanently",
+        save: "Save customer details",
+        create: "Create customer and notify owner",
+        continue: "Save and continue to contract",
+        back: "Back to company details",
+        cancel: "Cancel without saving",
       },
       siblings: [
         "Brightside Dental and Orthodontics Partnership of Greater Manchester",

@@ -6,6 +6,8 @@ type Props = {
   behind: ReactNode;
   header: ReactNode;
   content: ReactNode;
+  /** Names the scrollable content for screen readers. */
+  contentLabel?: string;
   actions: ReactNode;
 };
 
@@ -17,6 +19,7 @@ export default function DialogLayout({
   behind,
   header,
   content,
+  contentLabel = "Details",
   actions,
 }: Props) {
   return (
@@ -44,7 +47,7 @@ export default function DialogLayout({
         <div data-region="Content" className="relative flex min-h-0 flex-col">
           <div
             role="region"
-            aria-label="Details"
+            aria-label={contentLabel}
             tabIndex={0}
             className="overflow-y-auto overscroll-contain px-4 pb-2 sm:px-6"
           >
