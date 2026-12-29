@@ -1,17 +1,30 @@
 import ActionBar from "../blocks/ActionBar";
+import AppHeader from "../blocks/AppHeader";
+import AppNavigation from "../blocks/AppNavigation";
 import BackLink from "../blocks/BackLink";
 import FieldSections from "../blocks/FieldSections";
 import ObjectHeader from "../blocks/ObjectHeader";
+import type { App } from "../data/app";
 import type { PageExample } from "../data/defineDataSet";
+import AppLayout from "../layouts/AppLayout";
 import PageLayout from "../layouts/PageLayout";
 
-export default function DetailPage({ example }: { example: PageExample }) {
+type Props = { app: App; example: PageExample };
+
+export default function DetailPage({ app, example }: Props) {
   return (
-    <PageLayout
-      navigation={<BackLink label="Customers" />}
-      header={<ObjectHeader {...example.header} isPage />}
-      actions={<ActionBar actions={example.actions} />}
-      content={<FieldSections sections={example.sections} />}
-    />
+    <AppLayout
+      region="App navigation"
+      top={<AppHeader name={app.name} />}
+      navigation={<AppNavigation app={app} current="Customers" />}
+      mobileTitle={app.name}
+    >
+      <PageLayout
+        navigation={<BackLink label="Customers" />}
+        header={<ObjectHeader {...example.header} isPage />}
+        actions={<ActionBar actions={example.actions} />}
+        content={<FieldSections sections={example.sections} />}
+      />
+    </AppLayout>
   );
 }

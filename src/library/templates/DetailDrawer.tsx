@@ -1,18 +1,21 @@
 import ActionBar from "../blocks/ActionBar";
 import FieldList from "../blocks/FieldList";
 import ObjectHeader from "../blocks/ObjectHeader";
-import ObjectList from "../blocks/ObjectList";
+import type { App } from "../data/app";
 import type { PanelExample } from "../data/defineDataSet";
 import DrawerLayout from "../layouts/DrawerLayout";
+import ListBehind from "./ListBehind";
 
-export default function DetailDrawer({ example }: { example: PanelExample }) {
+type Props = { app: App; example: PanelExample };
+
+export default function DetailDrawer({ app, example }: Props) {
   return (
     <DrawerLayout
       behind={
-        <ObjectList
-          title="Customers"
-          items={example.siblings}
+        <ListBehind
+          app={app}
           selected={example.header.title}
+          siblings={example.siblings}
         />
       }
       header={<ObjectHeader {...example.header} />}

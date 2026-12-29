@@ -12,7 +12,7 @@ type PreviewWidth = { width: number; setWidth: (width: number) => void };
 
 const PreviewWidthContext = createContext<PreviewWidth | null>(null);
 
-/** Shares one width between all previews on a page and the toolbar. */
+/** Shares the width of one preview with its switch. */
 export function PreviewWidthProvider({ children }: { children: ReactNode }) {
   const [width, setWidth] = useState(1280);
   const value = useMemo(() => ({ width, setWidth }), [width]);

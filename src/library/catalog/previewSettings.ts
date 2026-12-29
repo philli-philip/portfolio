@@ -1,6 +1,10 @@
-import { contentVersions, type ContentVersion } from "../data/defineDataSet";
+import { type ContentVersion, contentVersions } from "../data/defineDataSet";
 
-export type PreviewSettings = { content: ContentVersion; areas: boolean };
+/** Only set in the URL, such as `?content=max&areas=on`. There are no controls. */
+export type PreviewSettings = {
+  content: ContentVersion;
+  areas: boolean;
+};
 
 /** Messages between the catalog page and the preview in its iframe. */
 export type PreviewMessage =
@@ -9,7 +13,10 @@ export type PreviewMessage =
 
 export function parseSettings(params: URLSearchParams): PreviewSettings {
   const content = contentVersions.find((v) => v === params.get("content"));
-  return { content: content ?? "normal", areas: params.get("areas") === "on" };
+  return {
+    content: content ?? "normal",
+    areas: params.get("areas") === "on",
+  };
 }
 
 /** Default values are left out to keep the URL short. */

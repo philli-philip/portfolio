@@ -8,12 +8,12 @@ type Props = {
   /** For large objects: splits the content into several views. */
   tabs?: ReactNode;
   content: ReactNode;
-  /** Beside the content from `lg` upwards, otherwise below it. */
+  /** Beside the content from `xl` upwards, otherwise below it. */
   side?: ReactNode;
 };
 
 /**
- * A page of its own, which scrolls as a whole. With `side` it gets wider, so
+ * A page for one object, inside the app. It scrolls as a whole. With `side` it gets wider, so
  * the content keeps a readable width.
  */
 export default function PageLayout({
@@ -29,9 +29,9 @@ export default function PageLayout({
   }`;
 
   return (
-    <div className="min-h-screen bg-tpl-canvas text-tpl-text">
+    <>
       <div className="border-b border-tpl-border bg-tpl-surface lg:sticky lg:top-0 lg:z-10 lg:w-full">
-        <div data-region="Navigation" className="relative">
+        <div data-region="Back link" className="relative">
           <nav aria-label="Back" className={`${width} pt-3`}>
             {navigation}
           </nav>
@@ -55,7 +55,7 @@ export default function PageLayout({
 
       <div
         className={`${width} grid gap-6 py-6 ${
-          side ? "lg:grid-cols-[minmax(0,1fr)_18rem]" : ""
+          side ? "xl:grid-cols-[minmax(0,1fr)_18rem]" : ""
         }`}
       >
         <main data-region="Content" className="relative min-w-0">
@@ -67,6 +67,6 @@ export default function PageLayout({
           </aside>
         )}
       </div>
-    </div>
+    </>
   );
 }

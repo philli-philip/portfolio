@@ -1,5 +1,8 @@
-import type { RelatedGroup } from "../data/defineDataSet";
-import { count } from "./format";
+import type { LinkedObject, RelatedGroup } from "../data/defineDataSet";
+import { count, money } from "./format";
+
+/** There is only little space beside the content. */
+const maxItems = 3;
 
 /** The latest linked objects of each kind, with a link to all of them. */
 export default function RelatedObjects({ groups }: { groups: RelatedGroup[] }) {
@@ -12,7 +15,7 @@ export default function RelatedObjects({ groups }: { groups: RelatedGroup[] }) {
         >
           <h2 className="font-semibold">{title}</h2>
           <ul className="divide-y divide-tpl-border">
-            {items.map((item) => (
+            {items.slice(0, maxItems).map((item) => (
               <li key={item.title} className="py-2.5 [overflow-wrap:anywhere]">
                 <a
                   href="#"
@@ -20,11 +23,11 @@ export default function RelatedObjects({ groups }: { groups: RelatedGroup[] }) {
                 >
                   {item.title}
                 </a>
-                <p className="pt-0.5 text-tpl-text-muted">{item.description}</p>
+                <p className="pt-0.5 text-tpl-text-muted">{describe(item)}</p>
               </li>
             ))}
           </ul>
-          {total > items.length && (
+          {total > Math.min(items.length, maxItems) && (
             <a href="#" className="inline-block pt-1 font-medium">
               View all {count.format(total)}
             </a>
@@ -32,5 +35,14 @@ export default function RelatedObjects({ groups }: { groups: RelatedGroup[] }) {
         </section>
       ))}
     </div>
+  );
+}
+
+function describe({ description, amount, status }: LinkedObject) {
+  return (
+    description ??
+    [amount === undefined ? undefined : money.format(amount), status]
+      .filter(Boolean)
+      .join(" · ")
   );
 }

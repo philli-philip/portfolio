@@ -7,7 +7,7 @@ type Props = {
   isPage?: boolean;
 };
 
-export default function FormHeader({
+export default function PageHeader({
   heading,
   description,
   object,

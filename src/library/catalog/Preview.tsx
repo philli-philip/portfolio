@@ -14,7 +14,8 @@ import { usePreviewWidth } from "./PreviewWidth";
 
 const HEIGHT = 720;
 const MIN_WIDTH = 320;
-const HANDLE_WIDTH = 20;
+/** Fits into the page margin, so the preview lines up with the text. */
+const HANDLE_WIDTH = 16;
 
 export default function Preview({
   src,
@@ -97,7 +98,7 @@ export default function Preview({
       <div
         ref={container}
         className="flex items-center justify-center"
-        style={{ height: HEIGHT * scale }}
+        style={{ height: HEIGHT * scale, marginInline: -HANDLE_WIDTH }}
       >
         {available !== undefined && (
           <>

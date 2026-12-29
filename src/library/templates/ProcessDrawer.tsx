@@ -1,25 +1,24 @@
 import ActionBar from "../blocks/ActionBar";
 import FormFields from "../blocks/FormFields";
-import FormHeader from "../blocks/FormHeader";
-import ObjectList from "../blocks/ObjectList";
+import PageHeader from "../blocks/PageHeader";
+import type { App } from "../data/app";
 import type { FormPanelExample } from "../data/defineDataSet";
 import DrawerLayout from "../layouts/DrawerLayout";
+import ListBehind from "./ListBehind";
 
-export default function ProcessDrawer({
-  example,
-}: {
-  example: FormPanelExample;
-}) {
+type Props = { app: App; example: FormPanelExample };
+
+export default function ProcessDrawer({ app, example }: Props) {
   return (
     <DrawerLayout
       behind={
-        <ObjectList
-          title="Customers"
-          items={example.siblings}
+        <ListBehind
+          app={app}
           selected={example.selected}
+          siblings={example.siblings}
         />
       }
-      header={<FormHeader {...example.header} />}
+      header={<PageHeader {...example.header} />}
       contentLabel="Form"
       content={
         <div className="py-4">

@@ -20,7 +20,8 @@ export default function PreviewStage({ versions }: Props) {
     function onMessage(event: MessageEvent<PreviewMessage>) {
       if (event.origin !== window.location.origin) return;
       if (event.data.type !== "preview-settings") return;
-      setSettings({ content: event.data.content, areas: event.data.areas });
+      const { content, areas } = event.data;
+      setSettings({ content, areas });
     }
 
     window.addEventListener("message", onMessage);
@@ -36,14 +37,16 @@ export default function PreviewStage({ versions }: Props) {
       .forEach((element) => (element.tabIndex = -1));
   }, [settings.content]);
 
+  const { content, areas } = settings;
+
   return (
     <div
       ref={ref}
-      key={settings.content}
+      key={content}
       className="preview-stage"
-      data-areas={settings.areas ? "on" : "off"}
+      data-areas={areas ? "on" : "off"}
     >
-      {versions[settings.content]}
+      {versions[content]}
     </div>
   );
 }

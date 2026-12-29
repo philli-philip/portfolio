@@ -1,18 +1,21 @@
 import ActionBar from "../blocks/ActionBar";
 import FieldList from "../blocks/FieldList";
 import ObjectHeader from "../blocks/ObjectHeader";
-import ObjectList from "../blocks/ObjectList";
+import type { App } from "../data/app";
 import type { PanelExample } from "../data/defineDataSet";
 import DialogLayout from "../layouts/DialogLayout";
+import ListBehind from "./ListBehind";
 
-export default function DetailDialog({ example }: { example: PanelExample }) {
+type Props = { app: App; example: PanelExample };
+
+export default function DetailDialog({ app, example }: Props) {
   return (
     <DialogLayout
       behind={
-        <ObjectList
-          title="Customers"
-          items={example.siblings}
+        <ListBehind
+          app={app}
           selected={example.header.title}
+          siblings={example.siblings}
         />
       }
       header={<ObjectHeader {...example.header} />}

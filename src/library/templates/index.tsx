@@ -1,20 +1,22 @@
 import type { ReactElement } from "react";
 import type { LayoutName } from "../catalog/LayoutDrawing";
+import { app } from "../data/app";
 import { customer } from "../data/customer";
 import type { ContentVersion } from "../data/defineDataSet";
 import DetailDialog from "./DetailDialog";
 import DetailDrawer from "./DetailDrawer";
 import DetailPage from "./DetailPage";
 import DetailTabs from "./DetailTabs";
+import { overviewTemplates } from "./overviewTemplates";
 import { processTemplates } from "./process";
+import { searchTemplates } from "./searchTemplates";
+import { startTemplates } from "./startTemplates";
 
 export type Template = {
   /** A key of `templateTypes`. */
   type: string;
   variant: string;
-  /** Short name, for the toolbar and the comparison table. */
-  variantTitle: string;
-  /** The drawing on the start page. */
+  /** The drawing of this variant. The start page shows one per type. */
   layout: LayoutName;
   title: string;
   summary: string;
@@ -25,30 +27,64 @@ export type Template = {
     smaller?: string;
     larger?: string;
   };
-  facts: { label: string; value: string }[];
   render: (version: ContentVersion) => ReactElement;
 };
 
+export type TemplateType = {
+  title: string;
+  /** Introduces the page of the type. */
+  summary: string;
+  /** One sentence for the start page of the library. */
+  shortSummary: string;
+  /** The variant whose drawing stands for the type on the start page. */
+  drawnVariant: string;
+};
+
 /** Each type has one page, which shows all its variants. */
-export const templateTypes: Record<string, { title: string; summary: string }> =
-  {
-    details: {
-      title: "Details",
-      summary:
-        "Four ways to show a single object, from a quick look to a complex page. The same customer is used in all of them.",
-    },
-    process: {
-      title: "Process",
-      summary:
-        "Four ways to create or change something, from a quick action to a multi-step form. Page and steps ask for the same information.",
-    },
-  };
+export const templateTypes: Record<string, TemplateType> = {
+  details: {
+    title: "Details",
+    shortSummary: "Show one object, from a quick look to a complex page.",
+    drawnVariant: "page",
+    summary:
+      "Four ways to show a single object, from a quick look to a complex page. The same customer is used in all of them.",
+  },
+  process: {
+    title: "Process",
+    shortSummary:
+      "Create or change something, with one input or in many steps.",
+    drawnVariant: "steps",
+    summary:
+      "Four ways to create or change something, from a quick action to a multi-step form. Page and steps ask for the same information.",
+  },
+  overview: {
+    title: "Overview",
+    shortSummary: "Show many objects, and help people find the right one.",
+    drawnVariant: "filters",
+    summary:
+      "Four ways to show many objects, from a short list to a large collection.",
+  },
+  search: {
+    title: "Search",
+    shortSummary: "Get straight to one object, or find records among millions.",
+    drawnVariant: "command",
+    summary:
+      "Three ways to ask, and the result pages they lead to. Suggestions and the command dialog often lead straight to the object.",
+  },
+  start: {
+    title: "Start page",
+    shortSummary:
+      "Decide what people see first, or whether they need it at all.",
+    drawnVariant: "operations",
+    summary:
+      "Four answers to what people see first, from no start page at all to one that follows what each person does. What decides is how much their days differ, not how much data there is.",
+  },
+};
 
 export const templates: Template[] = [
   {
     type: "details",
     variant: "dialog",
-    variantTitle: "Dialog",
     layout: "dialog",
     title: "Detail dialog",
     summary:
@@ -67,38 +103,16 @@ export const templates: Template[] = [
       larger:
         "Use a drawer once there are more than about four attributes, or people move from one object to the next.",
     },
-    facts: [
-      { label: "Attributes", value: "Up to about 4, no sections" },
-      { label: "Visible actions", value: "One or two, without a menu" },
-      {
-        label: "On mobile",
-        value: "Stays a dialog, with a small margin on all sides",
-      },
-      {
-        label: "URL",
-        value: "Usually none. Link to the full object if there is one",
-      },
-      {
-        label: "Closing or leaving",
-        value: "Close button, Escape and a click on the page behind",
-      },
-      {
-        label: "Focus",
-        value: "Stays inside while open, then returns to what opened it",
-      },
-      {
-        label: "Loading",
-        value: "Reserve the final height, so the dialog does not jump",
-      },
-    ],
     render: (version) => (
-      <DetailDialog example={customer.details(version).dialog} />
+      <DetailDialog
+        app={app[version]}
+        example={customer.details(version).dialog}
+      />
     ),
   },
   {
     type: "details",
     variant: "drawer",
-    variantTitle: "Drawer",
     layout: "drawer",
     title: "Detail drawer",
     summary:
@@ -119,87 +133,44 @@ export const templates: Template[] = [
       larger:
         "Use a page once the attributes need sections, or the object has links to other objects.",
     },
-    facts: [
-      { label: "Attributes", value: "About 5–12, no sections" },
-      { label: "Visible actions", value: "Two, all others in a menu" },
-      {
-        label: "On mobile",
-        value: "Fills the screen, the list is no longer visible",
-      },
-      {
-        label: "URL",
-        value: "Give the open drawer its own URL, so it can be shared",
-      },
-      {
-        label: "Closing or leaving",
-        value: "Close button, Escape and a click on the page behind",
-      },
-      {
-        label: "Focus",
-        value: "Moves into the drawer, then back to the list item on closing",
-      },
-      {
-        label: "Loading",
-        value: "Open straight away with the title, then load the attributes",
-      },
-    ],
     render: (version) => (
-      <DetailDrawer example={customer.details(version).drawer} />
+      <DetailDrawer
+        app={app[version]}
+        example={customer.details(version).drawer}
+      />
     ),
   },
   {
     type: "details",
     variant: "page",
-    variantTitle: "Page",
     layout: "page",
     title: "Detail page",
     summary:
-      "Gives a medium to large object its own page, with its attributes grouped into sections.",
+      "Gives a medium to large object its own page, with sections for its attributes and for short lists of linked objects.",
     guidance: {
       useWhen: [
         "The attributes fall into clear groups.",
+        "A short list belongs to the picture, such as the latest orders of a customer.",
         "People stay for a while, or come back to the same object.",
         "People arrive from a link, a search or a notification.",
       ],
       avoidWhen: [
         "People only check one or two attributes, then return to the list.",
-        "The object has long lists of other objects linked to it.",
+        "People search, filter or work through the linked objects, instead of only seeing the latest ones.",
         "The page would need its own navigation to find a section.",
       ],
       smaller:
         "Use a drawer if everything fits into one column without sections, and the list matters more than the object.",
       larger:
-        "Use tabs once linked objects, such as orders or invoices, need their own lists.",
+        "Use tabs once there are more than about two lists, or one of them needs its own filters or sorting.",
     },
-    facts: [
-      { label: "Attributes", value: "About 12–30, in 2–5 sections" },
-      { label: "Visible actions", value: "Two, all others in a menu" },
-      {
-        label: "On mobile",
-        value: "One column, with labels above their values",
-      },
-      { label: "URL", value: "Always has its own" },
-      {
-        label: "Closing or leaving",
-        value: "Back to the list, with its filters and scroll position kept",
-      },
-      {
-        label: "Focus",
-        value: "Starts at the top of the page, as with any new page",
-      },
-      {
-        label: "Loading",
-        value: "Show the title first, then the sections from top to bottom",
-      },
-    ],
     render: (version) => (
-      <DetailPage example={customer.details(version).page} />
+      <DetailPage app={app[version]} example={customer.details(version).page} />
     ),
   },
   {
     type: "details",
     variant: "tabs",
-    variantTitle: "Tabs",
     layout: "tabs",
     title: "Detail page with tabs",
     summary:
@@ -218,33 +189,17 @@ export const templates: Template[] = [
       smaller:
         "Use a page without tabs if the object has few linked objects and its sections fit on one page.",
     },
-    facts: [
-      { label: "Attributes", value: "30 or more, or several linked lists" },
-      { label: "Visible actions", value: "Two, all others in a menu" },
-      { label: "Tabs", value: "About 3–7, with the overview first" },
-      {
-        label: "On mobile",
-        value: "Tabs scroll sideways, linked objects move below the content",
-      },
-      { label: "URL", value: "One per tab, so each can be shared" },
-      {
-        label: "Closing or leaving",
-        value: "Back to the list. Switching tabs keeps unsaved changes",
-      },
-      {
-        label: "Focus",
-        value: "Stays on the selected tab when switching",
-      },
-      {
-        label: "Loading",
-        value: "Load each tab when it is opened, and keep the header in place",
-      },
-    ],
     render: (version) => (
-      <DetailTabs example={customer.details(version).complexPage} />
+      <DetailTabs
+        app={app[version]}
+        example={customer.details(version).complexPage}
+      />
     ),
   },
   ...processTemplates,
+  ...overviewTemplates,
+  ...searchTemplates,
+  ...startTemplates,
 ];
 
 export function findTemplate(type: string, variant: string) {
